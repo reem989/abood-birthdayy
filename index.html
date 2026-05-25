@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Abood ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8f3ee;
+overflow-x:hidden;
+color:#4a3f35;
+}
+
+/* hearts background */
+.heart{
+position:fixed;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.6;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:0;}
+100%{transform:translateY(-10vh);opacity:1;}
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+text-align:center;
+}
+
+h1{font-size:3rem;margin-bottom:20px;}
+
+.subtitle{max-width:500px;line-height:1.8;}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#c9a98d;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+/* polaroids */
+.polaroids{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:40px;}
+
+.polaroid{
+background:white;
+padding:15px;
+width:240px;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.polaroid img{
+width:100%;
+height:280px;
+object-fit:cover;
+}
+
+/* hidden surprise */
+#surprise{
+display:none;
+}
+
+/* final text */
+.final{
+font-size:2rem;
+display:none;
+margin-top:20px;
+}
+
+/* confetti */
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+background:red;
+top:-10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+<script>
+function createHearts(){
+for(let i=0;i<15;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+}
+window.onload=createHearts;
+</script>
+
+<section>
+<h1>Happy Birthday Abood ❤️</h1>
+<p class="subtitle">open carefully… something special is waiting for you</p>
+<button onclick="openSurprise()">Open 🎁</button>
+</section>
+
+<section id="surprise">
+
+<h1>The cutest boy ever 💖</h1>
+
+<div class="polaroids">
+<div class="polaroid">
+<img src="photo1.jpg">
+<p>look at you 😭❤️</p>
+</div>
+
+<div class="polaroid">
+<img src="photo2.jpg">
+<p>my whole world</p>
+</div>
+</div>
+
+<button onclick="showFinal()">next 💌</button>
+</section>
+
+<section>
+
+<h1>For You ❤️</h1>
+
+<p style="max-width:600px;line-height:2">
+كل عام وانت بخير يا أغلى شخص بحياتي ❤️
+<br><br>
+I love you more than words can explain.
+</p>
+
+</section>
+
+<section>
+
+<div class="final" id="finalText">
+Will you stay with me forever? ❤️
+</div>
+
+</section>
+
+<script>
+function openSurprise(){
+document.getElementById("surprise").style.display="flex";
+document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+startConfetti();
+}
+
+function showFinal(){
+document.getElementById("finalText").style.display="block";
+document.getElementById("finalText").scrollIntoView({behavior:"smooth"});
+}
+
+/* confetti */
+function startConfetti(){
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.backgroundColor=["#ff6b6b","#feca57","#48dbfb","#1dd1a1"][Math.floor(Math.random()*4)];
+c.style.animationDuration=(2+Math.random()*3)+"s";
+document.body.appendChild(c);
+}
+}
+</script>
+
+</body>
+</html>
